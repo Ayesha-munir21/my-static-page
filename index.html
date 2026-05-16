@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubai Taxi Driver English Assessment</title>
+    <!-- Google Fonts for an elegant, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Dubai Luxury Corporate Palette */
+            --primary-dark: #0B192C; /* Deep Navy */
+            --primary-light: #1A365D; /* Slate Navy */
+            --gold-accent: #C5A059; /* Elegant Gold */
+            --gold-light: #E6C875;
+            --white: #FFFFFF;
+            --bg-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+            --correct-color: #10B981; /* Emerald Green */
+            --correct-bg: #D1FAE5;
+            --wrong-color: #EF4444; /* Red */
+            --wrong-bg: #FEE2E2;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+        }
+
+        .logo-area p {
+            font-size: 0.8rem;
+            color: #CBD5E1;
+        }
+
+        .timer-container {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .timer-container svg {
+            fill: var(--gold-light);
+            width: 20px;
+            height: 20px;
+        }
+
+        .quiz-container {
+            background: var(--white);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gold-accent);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .quiz-body {
+            padding: 40px;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 18px 25px;
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            border-color: var(--gold-accent);
+            background: #FDFBF5;
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+        }
+
+        /* States */
+        .option-btn.correct {
+            border-color: var(--correct-color);
+            background: var(--correct-bg);
+            color: #065F46;
+        }
+        
+        .option-btn.wrong {
+            border-color: var(--wrong-color);
+            background: var(--wrong-bg);
+            color: #991B1B;
+        }
+
+        .quiz-footer {
+            padding: 20px 40px;
+            background: var(--bg-gray);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn.secondary {
+            background: var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .nav-btn.secondary:hover {
+            background: #CBD5E1;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-accent) 100%);
+            color: var(--primary-dark);
+        }
+
+        .nav-btn.primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #results-screen {
+            display: none;
+            text-align: center;
+            padding: 50px 40px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        #results-screen h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        #results-screen p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .quiz-body { padding: 25px; }
+            .quiz-footer { padding: 20px 25px; }
+            .question-text { font-size: 1.2rem; }
+            .option-btn { padding: 15px 20px; font-size: 1rem; }
+            .timer-container { font-size: 0.9rem; padding: 8px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo-area">
+            <div>
+                <h1>DUBAI TAXI</h1>
+                <p>English Language Assessment</p>
+            </div>
+        </div>
+        <div class="timer-container" id="timer-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M13 7h-2v6h6v-2h-4z"/></svg>
+            <span id="time-display">30:00</span>
+        </div>
+    </header>
+
+    <div class="quiz-container" id="app-container">
+        <!-- Progress Bar -->
+        <div class="progress-bar-container" id="progress-area">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen">
+            <div class="quiz-body">
+                <div class="question-meta">
+                    <span id="question-counter">Question 1 of 50</span>
+                    <span>English Assessment</span>
+                </div>
+                <div class="question-text" id="question-text">
+                    Loading question...
+                </div>
+                <div class="options-grid" id="options-container">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+            
+            <div class="quiz-footer">
+                <button class="nav-btn secondary" id="prev-btn" onclick="prevQuestion()">Back</button>
+                <button class="nav-btn primary" id="next-btn" onclick="nextQuestion()">Next Question</button>
+                <button class="nav-btn primary" id="finish-btn" onclick="endQuiz()" style="display: none;">Finish Test</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen">
+            <div class="score-circle" id="final-score">0</div>
+            <h2>Assessment Complete</h2>
+            <p id="result-message">You have finished the English Language Assessment.</p>
+            <button class="nav-btn primary" onclick="location.reload()">Restart Assessment</button>
+        </div>
+    </div>
+
+    <script>
+        // 50 Questions Data
+        const questions = [
+            { q: "The passenger says, \"Thank you.\" What should the driver say?", options: ["Go away.", "I do not know.", "No problem for me.", "You are welcome."], a: 3 },
+            { q: "The passenger says, \"Please put my bags in the trunk.\" What should the driver do?", options: ["Put the bags on the roof.", "Ask the passenger to carry them.", "Open the back of the car for the bags.", "Leave the bags on the road."], a: 2 },
+            { q: "The passenger says, \"Can you turn on the AC?\" What does the passenger want?", options: ["To open the window.", "To stop the car.", "To make the car cooler.", "To pay the fare."], a: 2 },
+            { q: "The passenger asks, \"How much is the fare?\" How should the driver answer?", options: ["Please look at the meter.", "Give me all your cash.", "It is free today.", "I will tell you tomorrow."], a: 0 },
+            { q: "A passenger asks, \"Can you wait for me for five minutes?\" What should the driver do?", options: ["Drive away very fast.", "Say yes and stay in the same place.", "Tell the passenger to find a new taxi.", "Call the police."], a: 1 },
+            { q: "A taxi driver must always speak ____ to passengers.", options: ["loudly", "angrily", "fast", "politely"], a: 3 },
+            { q: "The passenger says, \"Please drop me off here.\" This means the passenger wants to ____.", options: ["sleep in the taxi", "stop and get out", "drive the taxi", "change the radio station"], a: 1 },
+            { q: "The passenger asks, \"Do you have change for 100 Dirhams?\" What is the passenger asking for?", options: ["Smaller money notes", "A different taxi", "A new driver", "A receipt"], a: 0 },
+            { q: "The passenger says, \"I am going to Dubai Mall.\" What should the driver say?", options: ["Why are you going there?", "I do not like that mall.", "Yes, please put on your seat belt.", "Walk there, it is better."], a: 2 },
+            { q: "The passenger wants to pick up his friend. This means he wants to ____ his friend.", options: ["forget", "push", "pay", "collect"], a: 3 },
+            { q: "Before starting work, a taxi driver should check the tyre ____.", options: ["colour", "pressure", "radio", "seats"], a: 1 },
+            { q: "The driver must make sure there is enough ____ in the car before a long trip.", options: ["fuel", "passengers", "luggage", "tickets"], a: 0 },
+            { q: "A taxi driver must keep the inside of the car ____.", options: ["dirty", "wet", "dark", "clean"], a: 3 },
+            { q: "The red lights at the back of the car that show the taxi is stopping are called ____ lights.", options: ["head", "inside", "brake", "roof"], a: 2 },
+            { q: "What should a driver check to make sure the taxi is safe to drive?", options: ["The cinema", "The traffic", "The engine and lights", "None of the above"], a: 2 },
+            { q: "The document that shows the taxi has permission to drive is the car ____.", options: ["registration", "receipt", "map", "ticket"], a: 0 },
+            { q: "The driver uses the ____ to see how much money the passenger must pay.", options: ["radio", "mirror", "meter", "horn"], a: 2 },
+            { q: "If there is a serious accident, the driver must first call the ____.", options: ["hospital", "police", "family", "passenger"], a: 1 },
+            { q: "The road is wet after heavy rain. The driver should drive ____.", options: ["very fast", "with eyes closed", "on the sidewalk", "carefully"], a: 3 },
+            { q: "According to the rules, a taxi driver should not use a ____ while driving.", options: ["seat belt", "steering wheel", "mirror", "mobile phone"], a: 3 },
+            { q: "If a driver feels very tired while driving, what should he do?", options: ["Drive faster to finish early", "Stop in a safe place and rest", "Drink water and keep driving", "Play loud music"], a: 1 },
+            { q: "Passengers in the front and back seats must always wear a ____.", options: ["seat belt", "uniform", "hat", "kandora"], a: 0 },
+            { q: "A good taxi driver always keeps a safe ____ between his car and the car in front.", options: ["bag", "distance", "passenger", "road"], a: 1 },
+            { q: "You see a red traffic light. What must you do?", options: ["Stop the car completely", "Drive slowly through the light", "Honk the horn and go", "Turn off the engine"], a: 0 },
+            { q: "If the taxi breaks down on a busy road, the driver should turn on the ____.", options: ["hazard lights", "radio", "air-conditioning", "meter"], a: 0 },
+            { q: "Driving in the opposite direction on a one-way street is ____.", options: ["allowed", "dangerous", "safe", "good"], a: 1 },
+            { q: "The passenger wants to fly to another country. The driver should take him to the ____.", options: ["hospital", "school", "airport", "supermarket"], a: 2 },
+            { q: "The area at the airport where passengers get into the taxi is called the ____.", options: ["drop-off area", "pick-up area", "runway", "ticket counter"], a: 1 },
+            { q: "A passenger says, \"Take me to a place with many shops.\" Where does she want to go?", options: ["A mall", "A hospital", "A desert", "A mosque"], a: 0 },
+            { q: "A trolley at the airport is used for carrying ____.", options: ["water", "luggage", "children", "tickets"], a: 1 },
+            { q: "If a passenger is sick and needs a doctor, the driver should take him to the ____.", options: ["hotel", "cinema", "hospital", "restaurant"], a: 2 },
+            { q: "The passenger says, \"What is the fastest way to go?\" The driver should choose the best ____.", options: ["music", "uniform", "car", "route"], a: 3 },
+            { q: "Passengers who want to sleep for the night usually ask to go to a ____.", options: ["mall", "school", "hotel", "police station"], a: 2 },
+            { q: "Muslims fast from sunrise to sunset during the month of ____.", options: ["Eid", "Friday", "Summer", "Ramadan"], a: 3 },
+            { q: "People go to the mosque to ____.", options: ["buy food", "watch a movie", "pray", "sleep"], a: 2 },
+            { q: "The traditional white dress worn by Emirati men is called a ____.", options: ["kandora", "abaya", "suit", "jacket"], a: 0 },
+            { q: "A traditional market in Dubai is often called a ____.", options: ["mall", "souk", "terminal", "cinema"], a: 1 },
+            { q: "What should a driver do if the passenger is praying inside the taxi?", options: ["Turn on loud music", "Keep quiet and drive smoothly", "Ask the passenger to stop", "Talk loudly on the phone"], a: 1 },
+            { q: "The passenger asks for a receipt. The driver should give him ____.", options: ["change", "a map", "a printed paper record", "a business card"], a: 2 },
+            { q: "When the taxi passes through a Salik gate in Dubai, the passenger must pay a ____.", options: ["toll", "fine", "discount", "gift"], a: 0 },
+            { q: "The passenger does not have cash. He wants to pay with a ____.", options: ["book", "bag", "receipt", "credit card"], a: 3 },
+            { q: "The final amount of money the passenger has to pay is called the ____.", options: ["tip", "change", "fare", "meter"], a: 2 },
+            { q: "A taxi driver should always wear a clean ____ to work.", options: ["uniform", "towel", "kandora", "pyjama"], a: 0 },
+            { q: "To keep a good smell in the car, the driver should not ____ inside the taxi.", options: ["breathe", "sit", "drive", "smoke"], a: 3 },
+            { q: "If a driver has very sore eyes and cannot see well, he should ____.", options: ["drive faster", "not drive", "wear dark glasses at night", "turn on the AC"], a: 1 },
+            { q: "A professional taxi driver must always have clean clothes and clean ____.", options: ["shoes", "luggage", "tyres", "passengers"], a: 0 },
+            { q: "Working many long shifts without sleep causes dangerous ____.", options: ["happiness", "hygiene", "health", "fatigue"], a: 3 },
+            { q: "A taxi driver ____ stop when the traffic light is red.", options: ["must", "can", "should not", "might"], a: 0 },
+            { q: "The driver should put the passenger's heavy bags ____ the trunk.", options: ["on", "at", "in", "to"], a: 2 },
+            { q: "The driver must speak to all passengers ____.", options: ["polite", "rudely", "anger", "politely"], a: 3 }
+        ];
+
+        // State variables
+        let currentIdx = 0;
+        let score = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timeRemaining = 30 * 60; // 30 minutes in seconds
+        let timerInterval;
+
+        // Elements
+        const questionTextEl = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+        const counterEl = document.getElementById("question-counter");
+        const progressBar = document.getElementById("progress-bar");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const finishBtn = document.getElementById("finish-btn");
+        const timeDisplay = document.getElementById("time-display");
+        
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultsScreen = document.getElementById("results-screen");
+        const timerBox = document.getElementById("timer-box");
+        const progressArea = document.getElementById("progress-area");
+
+        // Format Letters
+        const letters = ["A.", "B.", "C.", "D."];
+
+        function init() {
+            loadQuestion(0);
+            startTimer();
+        }
+
+        function loadQuestion(index) {
+            currentIdx = index;
+            const q = questions[index];
+            
+            // Update Meta
+            counterEl.innerText = `Question ${index + 1} of ${questions.length}`;
+            progressBar.style.width = `${((index + 1) / questions.length) * 100}%`;
+            questionTextEl.innerText = q.q;
+            
+            // Render Options
+            optionsContainer.innerHTML = "";
+            q.options.forEach((optText, i) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span><b>${letters[i]}</b> &nbsp; ${optText}</span>`;
+                
+                // If already answered
+                if (userAnswers[index] !== null) {
+                    btn.classList.add("disabled");
+                    if (i === q.a) {
+                        btn.classList.add("correct");
+                    } else if (i === userAnswers[index]) {
+                        btn.classList.add("wrong");
+                    }
+                } else {
+                    btn.onclick = () => selectOption(i);
+                }
+                
+                optionsContainer.appendChild(btn);
+            });
+
+            // Update Buttons
+            prevBtn.disabled = index === 0;
+            
+            if (index === questions.length - 1) {
+                nextBtn.style.display = "none";
+                finishBtn.style.display = "block";
+            } else {
+                nextBtn.style.display = "block";
+                finishBtn.style.display = "none";
+            }
+        }
+
+        function selectOption(optIndex) {
+            if (userAnswers[currentIdx] !== null) return; // Prevent multiple clicks
+            
+            userAnswers[currentIdx] = optIndex;
+            const isCorrect = (optIndex === questions[currentIdx].a);
+            
+            if (isCorrect) {
+                score++;
+            }
+
+            // UI Update for options
+            const btns = optionsContainer.children;
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].classList.add("disabled");
+                btns[i].onclick = null;
+                
+                if (i === questions[currentIdx].a) {
+                    btns[i].classList.add("correct");
+                    // Add checkmark SVG icon
+                    btns[i].innerHTML += `<svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5a.983.983 0 0 0-1.4 0 .983.983 0 0 0 0 1.4l4.2 4.2c.4.4 1 .4 1.4 0L20.3 7.7a.983.983 0 0 0 0-1.4.983.983 0 0 0-1.4 0L9 16.2z"/></svg>`;
+                } else if (i === optIndex) {
+                    btns[i].classList.add("wrong");
+                    // Add X SVG icon
+                    btns[i].innerHTML += `<svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M18.3 5.7a.996.996 0 0 0-1.4 0L12 10.6 7.1 5.7a.996.996 0 0 0-1.4 1.4l4.9 4.9-4.9 4.9a.996.996 0 1 0 1.4 1.4l4.9-4.9 4.9 4.9a.996.996 0 0 0 1.4-1.4L13.4 12l4.9-4.9a.996.996 0 0 0 0-1.4z"/></svg>`;
+                }
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIdx < questions.length - 1) {
+                loadQuestion(currentIdx + 1);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                loadQuestion(currentIdx - 1);
+            }
+        }
+
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    endQuiz(true); // timeout
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timeDisplay.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Warning color if less than 3 minutes
+            if (timeRemaining < 180) {
+                timeDisplay.style.color = "#EF4444";
+            }
+        }
+
+        function endQuiz(isTimeout = false) {
+            clearInterval(timerInterval);
+            quizScreen.style.display = "none";
+            progressArea.style.display = "none";
+            timerBox.style.display = "none";
+            resultsScreen.style.display = "block";
+            
+            document.getElementById("final-score").innerText = `${score}/50`;
+            
+            const messageEl = document.getElementById("result-message");
+            if (isTimeout) {
+                messageEl.innerText = "Time is up! Here is your final score.";
+            } else {
+                const percentage = (score / 50) * 100;
+                if (percentage >= 80) {
+                    messageEl.innerText = "Excellent work! You have passed the assessment.";
+                } else if (percentage >= 60) {
+                    messageEl.innerText = "Good effort. You have a satisfactory level of English.";
+                } else {
+                    messageEl.innerText = "You may need more practice before passing the final assessment.";
+                }
+            }
+        }
+
+        // Initialize App
+        window.onload = init;
+    </script>
+</body>
+</html>
